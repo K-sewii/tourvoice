@@ -522,6 +522,7 @@ main {
   position: relative;
   aspect-ratio: 16 / 7;
   background: var(--cover);
+  overflow: hidden;
 }
 .card-cover img {
   width: 100%;
