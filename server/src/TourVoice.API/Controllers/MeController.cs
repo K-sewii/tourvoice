@@ -13,7 +13,13 @@ namespace TourVoice.API.Controllers;
 public class MeController : ControllerBase
 {
     private readonly ICustomerService _service;
-    public MeController(ICustomerService service) => _service = service;
+    private readonly IReviewService _reviews;
+
+    public MeController(ICustomerService service, IReviewService reviews)
+    {
+        _service = service;
+        _reviews = reviews;
+    }
 
     private int UserId => User.RequiredUserId();
 
@@ -52,4 +58,16 @@ public class MeController : ControllerBase
     [HttpGet("history")]
     public Task<List<ListenHistoryDto>> GetHistory([FromQuery] string lang = "vi") =>
         _service.GetHistoryAsync(UserId, lang);
+
+    /// <summary>Tao hoac ghi de danh gia cua minh cho mon.</summary>
+    [HttpPut("reviews/{placeId:int}")]
+    public Task<ReviewDto> SaveReview(int placeId, [FromBody] SaveReviewRequest request) =>
+        _reviews.SaveAsync(UserId, placeId, request);
+
+    [HttpDelete("reviews/{placeId:int}")]
+    public async Task<IActionResult> DeleteReview(int placeId)
+    {
+        await _reviews.DeleteAsync(UserId, placeId);
+        return NoContent();
+    }
 }
