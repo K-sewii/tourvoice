@@ -21,6 +21,8 @@ public interface IPlaceRepository
 
     Task<int?> GetPublishedIdBySlugAsync(string slug);
     Task<bool> IsPublishedAsync(int placeId);
+    Task<int?> GetPublishedFoodIdBySlugAsync(string slug);
+    Task<bool> IsPublishedFoodAsync(int placeId);
     Task<int> CountPublishedDestinationsAsync();
 
     // Khong AsNoTracking - dung cho admin sua truc tiep roi SaveChangesAsync
