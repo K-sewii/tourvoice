@@ -256,45 +256,6 @@ namespace TourVoice.DAL.Migrations
                     b.ToTable("PlaceTranslations");
                 });
 
-            modelBuilder.Entity("TourVoice.DAL.Entities.Review", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    b.Property<string>("Comment")
-                        .HasMaxLength(500)
-                        .HasColumnType("varchar(500)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int>("PlaceId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Rating")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PlaceId", "UpdatedAt")
-                        .HasDatabaseName("IX_Reviews_PlaceId_UpdatedAt");
-
-                    b.HasIndex("UserId", "PlaceId")
-                        .IsUnique();
-
-                    b.ToTable("Reviews", t =>
-                        {
-                            t.HasCheckConstraint("CK_Reviews_Rating", "`Rating` BETWEEN 1 AND 5");
-                        });
-                });
-
             modelBuilder.Entity("TourVoice.DAL.Entities.UsageLog", b =>
                 {
                     b.Property<long>("Id")
@@ -457,25 +418,6 @@ namespace TourVoice.DAL.Migrations
                     b.Navigation("Language");
 
                     b.Navigation("Place");
-                });
-
-            modelBuilder.Entity("TourVoice.DAL.Entities.Review", b =>
-                {
-                    b.HasOne("TourVoice.DAL.Entities.Place", "Place")
-                        .WithMany()
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("TourVoice.DAL.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Place");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TourVoice.DAL.Entities.Visit", b =>

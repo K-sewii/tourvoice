@@ -12,7 +12,6 @@ public class TourVoiceDbContext : DbContext
     public static readonly decimal[] DefaultLatitudeRange = { 10.730m, 10.765m };
     public static readonly decimal[] DefaultLongitudeRange = { 106.615m, 106.665m };
     public const int NarrationMaxLength = 4000;
-    public const int ReviewCommentMaxLength = 500;
 
     public TourVoiceDbContext(DbContextOptions<TourVoiceDbContext> options) : base(options) { }
 
@@ -25,7 +24,6 @@ public class TourVoiceDbContext : DbContext
     public DbSet<ListenEvent> ListenEvents => Set<ListenEvent>();
     public DbSet<UsageLog> UsageLogs => Set<UsageLog>();
     public DbSet<AccessSession> AccessSessions => Set<AccessSession>();
-    public DbSet<Review> Reviews => Set<Review>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder c)
     {
@@ -66,9 +64,8 @@ public class TourVoiceDbContext : DbContext
                 // ADR-09: Destination khong co cha, Food bat buoc co cha.
                 t.HasCheckConstraint("CK_Places_Kind_Parent",
                     "(`Kind` = 'Destination' AND `ParentId` IS NULL) OR (`Kind` = 'Food' AND `ParentId` IS NOT NULL)");
-                // Invariant: may dat locale vi-VN se in "10,730" va lam hong SQL.
-                t.HasCheckConstraint("CK_Places_ServiceArea", FormattableString.Invariant(
-                    $"`Latitude` BETWEEN {DefaultLatitudeRange[0]} AND {DefaultLatitudeRange[1]} AND `Longitude` BETWEEN {DefaultLongitudeRange[0]} AND {DefaultLongitudeRange[1]}"));
+                t.HasCheckConstraint("CK_Places_ServiceArea",
+                    $"`Latitude` BETWEEN {DefaultLatitudeRange[0]} AND {DefaultLatitudeRange[1]} AND `Longitude` BETWEEN {DefaultLongitudeRange[0]} AND {DefaultLongitudeRange[1]}");
             });
         });
 
@@ -138,16 +135,6 @@ public class TourVoiceDbContext : DbContext
             e.HasIndex(a => a.DeviceKey);
             e.HasIndex(a => a.StartedAt).HasDatabaseName("IX_AccessSessions_StartedAt");
             e.HasOne<Place>().WithMany().HasForeignKey(a => a.EntryPlaceId).OnDelete(DeleteBehavior.SetNull);
-        });
-
-        b.Entity<Review>(e =>
-        {
-            e.Property(r => r.Comment).HasMaxLength(ReviewCommentMaxLength);
-            e.HasOne(r => r.User).WithMany().HasForeignKey(r => r.UserId).OnDelete(DeleteBehavior.Cascade);
-            e.HasOne(r => r.Place).WithMany().HasForeignKey(r => r.PlaceId).OnDelete(DeleteBehavior.Cascade);
-            e.HasIndex(r => new { r.UserId, r.PlaceId }).IsUnique();
-            e.HasIndex(r => new { r.PlaceId, r.UpdatedAt }).HasDatabaseName("IX_Reviews_PlaceId_UpdatedAt");
-            e.ToTable(t => t.HasCheckConstraint("CK_Reviews_Rating", "`Rating` BETWEEN 1 AND 5"));
         });
     }
 }

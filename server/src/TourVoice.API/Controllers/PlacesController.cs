@@ -11,13 +11,7 @@ namespace TourVoice.API.Controllers;
 public class PlacesController : ControllerBase
 {
     private readonly IPlaceService _service;
-    private readonly IReviewService _reviews;
-
-    public PlacesController(IPlaceService service, IReviewService reviews)
-    {
-        _service = service;
-        _reviews = reviews;
-    }
+    public PlacesController(IPlaceService service) => _service = service;
 
     [HttpGet("places")]
     public Task<List<PlaceSummaryDto>> GetDestinations([FromQuery] string lang = "vi") =>
@@ -31,10 +25,6 @@ public class PlacesController : ControllerBase
     [HttpGet("places/{slug}/foods")]
     public Task<List<FoodPlaceSummaryDto>> GetFoods(string slug, [FromQuery] string lang = "vi") =>
         _service.GetFoodsOfDestinationAsync(slug, lang);
-
-    /// <summary>Danh gia cua mon (chi Food). Kem JWT Customer thi co mine.</summary>
-    [HttpGet("places/{slug}/reviews")]
-    public Task<PlaceReviewsDto> GetReviews(string slug) => _reviews.GetForPlaceAsync(slug, User.CustomerId());
 
     /// <summary>Kham pha (SCR-07): category = Heritage|Market|FoodStreet|Park|food; q tim khong dau.</summary>
     [HttpGet("explore")]

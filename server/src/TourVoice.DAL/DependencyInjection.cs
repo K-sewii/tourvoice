@@ -26,7 +26,6 @@ public static class DependencyInjection
         services.AddScoped<IAccessSessionRepository, AccessSessionRepository>();
         services.AddScoped<IStatsRepository, StatsRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
-        services.AddScoped<IReviewRepository, ReviewRepository>();
         services.AddSingleton<IPresenceStore, InMemoryPresenceStore>();
         return services;
     }

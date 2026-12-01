@@ -55,22 +55,6 @@ export interface PlaceDetail {
   isVisited: boolean | null
 }
 
-export interface Review {
-  id: number
-  authorName: string
-  rating: number
-  comment: string | null
-  updatedAt: string
-}
-
-/** GET /places/{slug}/reviews (food spots only). `mine` only with a Customer JWT. */
-export interface PlaceReviews {
-  average: number
-  count: number
-  items: Review[]
-  mine: Review | null
-}
-
 /** One row of GET /explore: a destination or a food spot (with its parent). */
 export interface ExploreItem {
   id: number
