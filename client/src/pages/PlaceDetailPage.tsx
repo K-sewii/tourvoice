@@ -10,7 +10,6 @@ import { useAuth } from '../auth/AuthContext'
 import { CheckIcon, HeartIcon, NavigateIcon, PlayIcon } from '../components/Icons'
 import { NarrationPlayer, type NarrationPlayerHandle } from '../components/NarrationPlayer'
 import { PlaceCard } from '../components/PlaceCard'
-import { ReviewsSection } from '../components/ReviewsSection'
 import { Empty, ErrorState, Loading } from '../components/States'
 import { useAsync } from '../hooks/useAsync'
 import { useDistanceFormatter } from '../hooks/useGeolocation'
@@ -170,8 +169,6 @@ function PlaceView({ place, autoplay }: { place: PlaceDetail; autoplay: boolean 
                 <p className="card-meta">{t('place.noNarration')}</p>
               )}
             </section>
-
-            {isFood && <ReviewsSection place={place} />}
 
             {!isFood && (
               <section className="section" aria-labelledby="foods">

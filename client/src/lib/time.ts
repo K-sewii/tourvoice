@@ -35,9 +35,3 @@ export function formatVnDateTime(iso: string): string {
   const dt = parseUtc(iso)
   return dt ? DATE_TIME.format(dt) : iso
 }
-
-/** Ngày theo ngôn ngữ giao diện (giờ Việt Nam), ví dụ "30/11/2026" hoặc "Nov 30, 2026". */
-export function formatVnDate(iso: string, locale: string): string {
-  const dt = parseUtc(iso)
-  return dt ? new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'medium' }).format(dt) : iso
-}

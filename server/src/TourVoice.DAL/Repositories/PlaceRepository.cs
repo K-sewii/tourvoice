@@ -52,13 +52,6 @@ public class PlaceRepository : IPlaceRepository
     public Task<bool> IsPublishedAsync(int placeId) =>
         _db.Places.Where(VisibleToGuests).AnyAsync(p => p.Id == placeId);
 
-    public Task<int?> GetPublishedFoodIdBySlugAsync(string slug) =>
-        _db.Places.Where(VisibleToGuests).Where(p => p.Slug == slug && p.Kind == PlaceKind.Food)
-            .Select(p => (int?)p.Id).FirstOrDefaultAsync();
-
-    public Task<bool> IsPublishedFoodAsync(int placeId) =>
-        _db.Places.Where(VisibleToGuests).AnyAsync(p => p.Id == placeId && p.Kind == PlaceKind.Food);
-
     public Task<int> CountPublishedDestinationsAsync() =>
         _db.Places.CountAsync(p => p.Status == PlaceStatus.Published && p.Kind == PlaceKind.Destination);
 
