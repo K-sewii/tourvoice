@@ -158,6 +158,11 @@ const zh: Messages = {
     Drink: '饮品',
     Dessert: '甜品',
   },
+  qr: {
+    remaining: '剩余时间',
+    expired_title: '会话已过期',
+    expired_text: '每次扫描二维码仅可使用 1 分钟。请在景点重新扫描二维码以继续。',
+  },
 }
 
 export default zh

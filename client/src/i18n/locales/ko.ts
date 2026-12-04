@@ -158,6 +158,11 @@ const ko: Messages = {
     Drink: '음료',
     Dessert: '디저트',
   },
+  qr: {
+    remaining: '남은 시간',
+    expired_title: '세션이 만료되었습니다',
+    expired_text: 'QR 스캔은 1분 동안만 사용할 수 있습니다. 계속하려면 현장에서 QR 코드를 다시 스캔해 주세요.',
+  },
 }
 
 export default ko

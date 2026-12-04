@@ -1,3 +1,5 @@
+import { startQrSession } from './qrSession'
+
 const KEY = 'tv.device'
 
 let cached: string | null = null
@@ -32,6 +34,7 @@ const ENTRY_KEY = 'tv.entry'
 export function markQrEntry() {
   try {
     sessionStorage.setItem(ENTRY_KEY, 'qr')
+    startQrSession()
   } catch {
     // ignore
   }

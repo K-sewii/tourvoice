@@ -158,6 +158,11 @@ const en: Messages = {
     Drink: 'Drink',
     Dessert: 'Dessert',
   },
+  qr: {
+    remaining: 'Time left',
+    expired_title: 'Session expired',
+    expired_text: 'Each QR scan is valid for 1 minute. Please scan the QR code at the place again to continue.',
+  },
 }
 
 export default en

@@ -156,6 +156,11 @@ const vi = {
     Drink: 'Đồ uống',
     Dessert: 'Tráng miệng',
   },
+  qr: {
+    remaining: 'Thời gian còn lại',
+    expired_title: 'Phiên đã hết hạn',
+    expired_text: 'Mỗi lần quét QR chỉ dùng được trong 1 phút. Vui lòng quét lại mã QR tại địa điểm để tiếp tục.',
+  },
 }
 
 export default vi

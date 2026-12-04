@@ -158,6 +158,11 @@ const ja: Messages = {
     Drink: 'ドリンク',
     Dessert: 'デザート',
   },
+  qr: {
+    remaining: '残り時間',
+    expired_title: 'セッションの有効期限が切れました',
+    expired_text: 'QRコードのスキャンは1分間のみ有効です。続けるには現地でQRコードをもう一度スキャンしてください。',
+  },
 }
 
 export default ja
